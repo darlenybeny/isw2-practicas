@@ -27,7 +27,7 @@ El primer workflow CI #1 finalizó correctamente en GitHub Actions.
 
 ## 4. URL pública
 
-URL de GitHub Pages: Pendiente de publicación.
+URL de GitHub Pages:(https://darlenybeny.github.io/isw2-practicas/)
 
 ## 5. Funcionamiento del pipeline
 
