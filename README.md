@@ -16,7 +16,7 @@
 * [Práctica 6: Arquitectura C4 de LeoContigo](practica-6/arquitectura.md)
 * [Práctica 7: Architecture Decision Record (ADR)](practica-7/adr-001-arquitectura.md)
 * [Práctica 8: Pipeline verde + URL viva](practica-8/evidencia.md)
-* Práctica 9: Pendiente
+* [Práctica 9: Sesión agéntica documentada](practica-9/bitacora.md)
 
 
 
