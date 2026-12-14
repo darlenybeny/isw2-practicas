@@ -187,3 +187,28 @@ La comparación de alternativas nos permitió reconocer que una solución técni
 El valor del agente estuvo en acelerar la implementación, mientras que nuestra responsabilidad como desarrolladoras fue establecer los requisitos, comprobar los resultados y decidir qué propuesta aceptar.
 
 **La IA genera propuestas; el criterio profesional determina cuáles llegan al producto.**
+## 10. Prompts utilizados durante la sesión agéntica
+
+Durante esta práctica utilizamos tres prompts para dirigir el trabajo de Codex:
+
+**Prompt 1 — Implementación de abonos parciales**
+
+Solicitamos al agente implementar la funcionalidad de abonos parciales en `practica-4/fiados.js`, respetando los requisitos definidos previamente mediante nuestros tests. Se estableció como restricción no modificar los tests ni realizar commits.
+
+Archivo: `prompts/prompt-01-implementacion.md`
+
+**Prompt 2 — Comparación crítica**
+
+Solicitamos al agente analizar su propia implementación y proponer una segunda alternativa, comparando la precisión monetaria, el orden de las validaciones, la cobertura de pruebas y la compatibilidad.
+
+Archivo: `prompts/prompt-02-comparacion.md`
+
+**Prompt 3 — Alternativa con redondeo**
+
+Solicitamos al agente presentar el código completo de una segunda implementación que utilizara `BigInt` para redondear la mora a dos decimales, sin modificar los archivos del proyecto.
+
+Archivo: `prompts/prompt-03-alternativa.md`
+
+Los tres prompts completos, las respuestas del agente y nuestras evaluaciones se documentaron en sus respectivos archivos.
+
+La interacción permitió comparar alternativas y tomar decisiones fundamentadas, manteniendo el control del desarrollo por parte de las desarrolladoras.
