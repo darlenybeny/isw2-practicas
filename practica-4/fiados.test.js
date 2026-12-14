@@ -16,6 +16,17 @@ function assertEqual(actual, esperado) {
     throw new Error(`Esperado: ${esperado}, recibido: ${actual}`);
   }
 }
+function assertThrows(fn, mensajeEsperado) {
+  let mensaje = '';
+
+  try {
+    fn();
+  } catch (error) {
+    mensaje = error.message;
+  }
+
+  assertEqual(mensaje, mensajeEsperado);
+}
 
 // Test 1: Camino feliz
 test('calcula 5% de mora para un fiado vencido', () => {
@@ -110,3 +121,46 @@ test('rechaza dias vencidos no numericos', () => {
     'El monto y los días deben ser números válidos'
   );
 });
+
+// PRÁCTICA 9: Tests de abonos parciales
+// Estos tests definen el contrato antes de implementar.
+
+// Test 7: Abono parcial
+test('calcula la mora sobre el saldo después de un abono parcial', () => {
+  const resultado = calcularMora(1000, 5, 400);
+  assertEqual(resultado, 30);
+});
+
+// Test 8: Sin abono
+test('mantiene el cálculo original cuando no se realiza un abono', () => {
+  const resultado = calcularMora(1000, 5, 0);
+  assertEqual(resultado, 50);
+});
+
+// Test 9: Liquidación total
+test('no genera mora cuando el abono cubre toda la deuda', () => {
+  const resultado = calcularMora(1000, 5, 1000);
+  assertEqual(resultado, 0);
+});
+
+// Test 10: Abonos inválidos
+test('rechaza abonos negativos o no numéricos', () => {
+  assertThrows(
+    () => calcularMora(1000, 5, -100),
+    'El abono no puede ser negativo'
+  );
+
+  assertThrows(
+    () => calcularMora(1000, 5, 'cien'),
+    'El abono debe ser un número válido'
+  );
+});
+
+// Test 11: Abono superior a la deuda
+test('rechaza un abono superior al monto adeudado', () => {
+  assertThrows(
+    () => calcularMora(1000, 5, 1200),
+    'El abono no puede superar el monto adeudado'
+  );
+});
+
